@@ -1,0 +1,872 @@
+{
+  "name": "MR Approval Router",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1632,
+        112
+      ],
+      "id": "CHAT_TRIGGER_NODE_ID",
+      "name": "When chat message received",
+      "webhookId": "CHAT_TRIGGER_WEBHOOK_ID"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_A",
+          "mode": "id"
+        },
+        "text": "=Hi Dev A,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        256,
+        128
+      ],
+      "id": "NODE_ID_DEV_A_1",
+      "name": "Dev A Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_B",
+          "mode": "id"
+        },
+        "text": "=Hi Dev B,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        256,
+        -16
+      ],
+      "id": "NODE_ID_DEV_B_1",
+      "name": "Dev B Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_C",
+          "mode": "id"
+        },
+        "text": "=Hi Dev C,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        256,
+        -192
+      ],
+      "id": "NODE_ID_DEV_C_1",
+      "name": "Dev C Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_D",
+          "mode": "id"
+        },
+        "text": "=Hi Dev D,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        256,
+        -400
+      ],
+      "id": "NODE_ID_DEV_D_1",
+      "name": "Dev D Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_E",
+          "mode": "id"
+        },
+        "text": "=Hi Dev E,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        272,
+        304
+      ],
+      "id": "NODE_ID_DEV_E_1",
+      "name": "Dev E Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_F",
+          "mode": "id"
+        },
+        "text": "=Hi Dev F,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        288,
+        480
+      ],
+      "id": "NODE_ID_DEV_F_1",
+      "name": "Dev F Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ ['repo-group-a1', 'repo-group-a2', 'repo-group-a3', 'repo-group-a4', 'repo-group-a5'].includes($json.chatInput.split('/')[4]) }}",
+                    "rightValue": "=false",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "SWITCH_RULE_ID_1"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "team_a"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "SWITCH_RULE_ID_2",
+                    "leftValue": "={{ ['repo-group-b1', 'repo-group-b2'].includes($json.chatInput.split('/')[4]) }}",
+                    "rightValue": "true",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "team_b"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "SWITCH_RULE_ID_3",
+                    "leftValue": "={{ ['repo-group-a1', 'repo-group-a2', 'repo-group-a3', 'repo-group-a4', 'repo-group-a5', 'repo-group-b1', 'repo-group-b2'].includes($json.chatInput.split('/')[4]) }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "team_c"
+            }
+          ]
+        },
+        "options": {
+          "allMatchingOutputs": false
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -1424,
+        96
+      ],
+      "id": "SWITCH_NODE_ID",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_A",
+          "mode": "id"
+        },
+        "text": "=Hi Dev A,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -1424,
+        -240
+      ],
+      "id": "NODE_ID_DEV_A_2",
+      "name": "Dev A Slack 2",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_B",
+          "mode": "id"
+        },
+        "text": "=Hi Dev B,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -1648,
+        -240
+      ],
+      "id": "NODE_ID_DEV_B_2",
+      "name": "Dev B Slack 2",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_E",
+          "mode": "id"
+        },
+        "text": "=Hi Dev E,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -1184,
+        -224
+      ],
+      "id": "NODE_ID_DEV_E_2",
+      "name": "Dev E Slack 2",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_F",
+          "mode": "id"
+        },
+        "text": "=Hi Dev F,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -944,
+        -224
+      ],
+      "id": "NODE_ID_DEV_F_2",
+      "name": "Dev F Slack 2",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_G",
+          "mode": "id"
+        },
+        "text": "=Hi Dev G,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -1632,
+        -400
+      ],
+      "id": "NODE_ID_DEV_G_1",
+      "name": "Dev G Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_H",
+          "mode": "id"
+        },
+        "text": "=Hi Dev H,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -1408,
+        -400
+      ],
+      "id": "NODE_ID_DEV_H_1",
+      "name": "Dev H Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_I",
+          "mode": "id"
+        },
+        "text": "=Hi Dev I,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -1184,
+        -400
+      ],
+      "id": "NODE_ID_DEV_I_1",
+      "name": "Dev I Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_J",
+          "mode": "id"
+        },
+        "text": "=Hi Dev J,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -928,
+        -400
+      ],
+      "id": "NODE_ID_DEV_J_1",
+      "name": "Dev J Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_A",
+          "mode": "id"
+        },
+        "text": "=Hi Dev A,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -1440,
+        544
+      ],
+      "id": "NODE_ID_DEV_A_3",
+      "name": "Dev A Slack 3",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_B",
+          "mode": "id"
+        },
+        "text": "=Hi Dev B,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -1664,
+        544
+      ],
+      "id": "NODE_ID_DEV_B_3",
+      "name": "Dev B Slack 3",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_E",
+          "mode": "id"
+        },
+        "text": "=Hi Dev E,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -1200,
+        560
+      ],
+      "id": "NODE_ID_DEV_E_3",
+      "name": "Dev E Slack 3",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_F",
+          "mode": "id"
+        },
+        "text": "=Hi Dev F,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -960,
+        560
+      ],
+      "id": "NODE_ID_DEV_F_3",
+      "name": "Dev F Slack 3",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_J",
+          "mode": "id"
+        },
+        "text": "=Hi Dev J,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -944,
+        384
+      ],
+      "id": "NODE_ID_DEV_J_2",
+      "name": "Dev J Slack 2",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_K",
+          "mode": "id"
+        },
+        "text": "=Hi Dev K,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -1648,
+        384
+      ],
+      "id": "NODE_ID_DEV_K_1",
+      "name": "Dev K Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_L",
+          "mode": "id"
+        },
+        "text": "=Hi Dev L,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -1424,
+        384
+      ],
+      "id": "NODE_ID_DEV_L_1",
+      "name": "Dev L Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_M",
+          "mode": "id"
+        },
+        "text": "=Hi Dev M,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -1200,
+        384
+      ],
+      "id": "NODE_ID_DEV_M_1",
+      "name": "Dev M Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "user",
+        "user": {
+          "__rl": true,
+          "value": "SLACK_USER_ID_DEV_N",
+          "mode": "id"
+        },
+        "text": "=Hi Dev N,\nPlease review the MR: {{ $json.chatInput }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -720,
+        560
+      ],
+      "id": "NODE_ID_DEV_N_1",
+      "name": "Dev N Slack",
+      "webhookId": "SLACK_WEBHOOK_ID",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "SLACK_CREDENTIAL_ID",
+          "name": "Slack OAuth Credential"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dev D Slack": {
+      "main": [
+        []
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          { "node": "Dev G Slack", "type": "main", "index": 0 },
+          { "node": "Dev B Slack 2", "type": "main", "index": 0 },
+          { "node": "Dev H Slack", "type": "main", "index": 0 },
+          { "node": "Dev A Slack 2", "type": "main", "index": 0 },
+          { "node": "Dev I Slack", "type": "main", "index": 0 },
+          { "node": "Dev E Slack 2", "type": "main", "index": 0 },
+          { "node": "Dev J Slack", "type": "main", "index": 0 },
+          { "node": "Dev F Slack 2", "type": "main", "index": 0 }
+        ],
+        [
+          { "node": "Dev D Slack", "type": "main", "index": 0 },
+          { "node": "Dev C Slack", "type": "main", "index": 0 },
+          { "node": "Dev B Slack", "type": "main", "index": 0 },
+          { "node": "Dev E Slack", "type": "main", "index": 0 },
+          { "node": "Dev F Slack", "type": "main", "index": 0 },
+          { "node": "Dev A Slack", "type": "main", "index": 0 }
+        ],
+        [
+          { "node": "Dev K Slack", "type": "main", "index": 0 },
+          { "node": "Dev L Slack", "type": "main", "index": 0 },
+          { "node": "Dev M Slack", "type": "main", "index": 0 },
+          { "node": "Dev J Slack 2", "type": "main", "index": 0 },
+          { "node": "Dev B Slack 3", "type": "main", "index": 0 },
+          { "node": "Dev A Slack 3", "type": "main", "index": 0 },
+          { "node": "Dev E Slack 3", "type": "main", "index": 0 },
+          { "node": "Dev F Slack 3", "type": "main", "index": 0 },
+          { "node": "Dev N Slack", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "WORKFLOW_VERSION_ID",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "N8N_INSTANCE_ID"
+  },
+  "id": "WORKFLOW_ID",
+  "tags": []
+}
